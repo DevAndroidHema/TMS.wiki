@@ -1,0 +1,233 @@
+# Business Requirements Document (BRD)
+Transport Management System (TMS)
+## 1. Document Overview
+### 1.1 Purpose
+
+The purpose of this BRD is to define the business requirements for the Transport Management System (TMS).
+The TMS aims to automate transportation workflows including order intake, trip planning, dispatching, tracking, delivery confirmation, billing, and reporting.
+
+### 1.2 Audience
+
+Business Stakeholders
+
+Transport Operations Team
+
+Business Analysts
+
+Product Managers
+
+Solution Architects
+
+Developers
+
+QA Team
+
+## 2. Business Background
+
+Transportation operations are often handled manually through emails, phone calls, and spreadsheets.
+This leads to inefficiency, delays, errors, and lack of transparency.
+The TMS aims to digitize and centralize all logistics activities from order creation to billing.
+
+## 3. Business Objectives
+Objective	Description
+Reduce manual operations	Replace Excel/WhatsApp-based tracking with automation
+Increase fleet utilization	Optimize vehicle allocation and routing
+Real-time visibility	Live tracking for customers and internal teams
+Reduce billing errors	Automated rate cards, charges, and settlements
+Improve customer experience	Digital POD and timely updates
+Better decision making	Data-driven reporting and analytics
+## 4. Scope
+### 4.1 In-Scope
+
+Customer onboarding
+
+Contract management
+
+Order creation (Manual/API/Upload)
+
+Trip planning & vehicle assignment
+
+Driver management
+
+Loading & LR generation
+
+GPS/Mobile-based tracking
+
+Delivery + POD capture
+
+Billing & settlements
+
+Alerts, notifications, reports
+
+### 4.2 Out-of-Scope
+
+Hardware GPS installation
+
+Warehouse/Inventory management
+
+CRM modules
+
+IoT sensors integration (future phase)
+
+## 5. Stakeholders
+Stakeholder	Role
+Customer	Creates transport requests
+Transport Planner	Plans and schedules trips
+Dispatcher	Generates LR, handles dispatch
+Driver	Executes trip
+Vendor	Provides third-party vehicles
+Billing Team	Prepares invoices
+Management	Reviews KPIs and analytics
+## 6. Current Challenges
+Problem	Impact
+Manual order intake	Delays, missed information
+No live tracking	Customer complaints
+Manual LR documentation	Human errors
+Disconnected systems	No central visibility
+Billing mistakes	Revenue leakage
+Vendor disputes	Payment delays
+## 7. Proposed Solution
+
+The proposed TMS will provide:
+
+Digital portal for orders
+
+Automatic trip creation and approval
+
+Real-time fleet tracking (GPS/app)
+
+Digital POD capture
+
+Automated billing
+
+Vendor settlements
+
+Dashboards & analytics
+
+## 8. High-Level Business Workflow
+flowchart TD
+A[Customer Creates Order] --> B[Trip Planning]
+B --> C[Vehicle & Driver Assignment]
+C --> D[Loading & LR Generation]
+D --> E[Dispatch & Start Trip]
+E --> F[Live Tracking]
+F --> G[Delivery & POD]
+G --> H[Billing & Settlements]
+H --> I[Reports & Analytics]
+
+## 9. Business Requirements
+### 9.1 Order Management
+
+BR-01: System must allow manual order creation.
+
+BR-02: Should support bulk uploads via Excel.
+
+BR-03: Should support API-based order intake.
+
+BR-04: Must validate mandatory fields.
+
+### 9.2 Trip Planning
+
+BR-05: Display vehicle availability in real-time.
+
+BR-06: Allow internal and vendor vehicles.
+
+BR-07: Support multi-drop planning.
+
+### 9.3 Vehicle & Driver Assignment
+
+BR-08: System must check vehicle document validity.
+
+BR-09: System must check driver license validity.
+
+BR-10: Allow assigning multiple drivers (co-driver).
+
+### 9.4 Dispatch & Documentation
+
+BR-11: Auto-generate LR/consignment note.
+
+BR-12: Allow attaching e-way bill.
+
+BR-13: Generate gate pass and loading slip.
+
+### 9.5 Tracking
+
+BR-14: Support GPS and mobile tracking.
+
+BR-15: Generate alerts for delays, route deviations, stoppages.
+
+BR-16: Auto-calculate estimated arrival time (ETA).
+
+### 9.6 Delivery & POD
+
+BR-17: Allow digital signature, photo capture, or OTP.
+
+BR-18: Must auto-close trip after successful POD.
+
+### 9.7 Billing
+
+BR-19: Support multiple billing methods (weight, km, lane).
+
+BR-20: Auto-calculate charges based on contract.
+
+BR-21: Prevent billing without POD.
+
+### 9.8 Vendor/Driver Settlement
+
+BR-22: Auto-calculate vendor payable.
+
+BR-23: Allow deduction inputs (advance, fuel, toll).
+
+### 9.9 Reporting
+
+BR-24: Provide operational dashboards.
+
+BR-25: Export reports to PDF/Excel.
+
+## 10. Business Rules
+Rule ID	Rule
+BR-01	Trip cannot start until LR is generated
+BR-02	Driver with expired license cannot be assigned
+BR-03	POD is mandatory for billing
+BR-04	Tracking status must update every 2–5 minutes
+BR-05	Duplicate orders must be blocked
+BR-06	Vendor settlement allowed only post-POD
+## 11. Assumptions
+
+Drivers have smartphones for mobile tracking.
+
+GPS API integration is available.
+
+Customer provides accurate shipment details.
+
+Billing only happens after POD.
+
+## 12. Dependencies
+
+GPS trackers or driver mobile app
+
+API availability from ERP/CRM
+
+SMS and email gateway
+
+Accounting system integration
+
+## 13. Acceptance Criteria
+
+All mandatory fields must be validated before order submission.
+
+Tracking should update at least every 5 minutes.
+
+System should generate LR in PDF automatically.
+
+Billing should calculate charges correctly per rate card.
+
+Dashboard should load within 5 seconds.
+
+## 14. Success Metrics
+Metric	Target
+Reduction in manual work	40%–60%
+Faster billing generation	30% improvement
+Improved vehicle utilization	+20%
+Reduction in delivery delays	-25%
+Customer satisfaction improvement	+30%
